@@ -21,67 +21,67 @@
   "target": "engine_condition",
   "positive_class": 1,
   "positive_label": "faulty",
-  "threshold": 0.467415,
+  "threshold": 0.465772,
   "target_recall": 0.9,
   "selection_metric": "cv_roc_auc",
   "cv_folds": 5,
   "cv": {
     "roc_auc": {
-      "mean": 0.702974,
-      "std": 0.006243
+      "mean": 0.70279,
+      "std": 0.005936
     },
     "average_precision": {
-      "mean": 0.799894,
-      "std": 0.006751
+      "mean": 0.799426,
+      "std": 0.007091
     },
     "f1": {
-      "mean": 0.764216,
-      "std": 0.001952
+      "mean": 0.763493,
+      "std": 0.003255
     },
     "recall": {
-      "mean": 0.852835,
-      "std": 0.009487
+      "mean": 0.850907,
+      "std": 0.008212
     },
     "precision": {
-      "mean": 0.692387,
-      "std": 0.005567
+      "mean": 0.692425,
+      "std": 0.004477
     },
     "accuracy": {
-      "mean": 0.668203,
-      "std": 0.003743
+      "mean": 0.667627,
+      "std": 0.004562
     }
   },
   "test_at_0.5": {
-    "roc_auc": 0.701809,
-    "pr_auc": 0.799766,
-    "accuracy": 0.66624,
-    "precision": 0.688947,
-    "recall": 0.857897,
-    "f1": 0.764195,
-    "tn": 490,
-    "fp": 954,
-    "fn": 350,
-    "tp": 2113
+    "roc_auc": 0.701225,
+    "pr_auc": 0.799313,
+    "accuracy": 0.668032,
+    "precision": 0.691399,
+    "recall": 0.855055,
+    "f1": 0.764567,
+    "tn": 504,
+    "fp": 940,
+    "fn": 357,
+    "tp": 2106
   },
   "test_at_threshold": {
-    "roc_auc": 0.701809,
-    "pr_auc": 0.799766,
-    "accuracy": 0.662145,
-    "precision": 0.673445,
-    "recall": 0.900934,
-    "f1": 0.770754,
-    "tn": 368,
-    "fp": 1076,
-    "fn": 244,
-    "tp": 2219
+    "roc_auc": 0.701225,
+    "pr_auc": 0.799313,
+    "accuracy": 0.663169,
+    "precision": 0.674369,
+    "recall": 0.900528,
+    "f1": 0.77121,
+    "tn": 373,
+    "fp": 1071,
+    "fn": 245,
+    "tp": 2218
   },
   "n_train": 15627,
   "n_test": 3907,
   "dataset_sha256_lf_normalised": "31acf96048351777e8088c4cd000478315f8784e133f1a9c986ef6c552732adf",
-  "git_commit": "41fd8b348e8cf68e5be7f6141760dcb5f1b243ce",
-  "mlflow_run_id": "a505b45413f445bf86febbeb0880f46f",
+  "git_commit": "729850f1af8eabf60a29efa6d247c4de0dd8b057",
+  "mlflow_run_id": "b04a8f7768cc4075ae1f2cf4172f9b54",
   "versions": {
-    "python": "3.14.6",
+    "python": "3.14.10",
     "scikit-learn": "1.9.1",
     "xgboost": "3.4.1",
     "pandas": "3.1.1",
