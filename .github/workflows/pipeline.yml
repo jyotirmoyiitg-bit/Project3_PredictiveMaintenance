@@ -1,7 +1,8 @@
 name: ML pipeline
 
-# Step 3 scope: register -> prepare (splits shared as a workflow artifact).
-# Step 4 adds: train (downloads the artifact) -> commit the best model.
+# register -> prepare (splits shared as the `splits` artifact) -> train (MLflow
+# tracking, best model uploaded as the `model` artifact) -> commit-model (pushes
+# models/ back to main with [skip ci]; models/ is not a trigger path either).
 
 on:
   push:
@@ -30,10 +31,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: ${{ env.PYTHON_VERSION }}
           cache: pip
@@ -57,10 +58,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: ${{ env.PYTHON_VERSION }}
           cache: pip
@@ -79,7 +80,7 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload splits for the training job
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: splits
           path: |
@@ -87,3 +88,86 @@ jobs:
             data/test.csv
           if-no-files-found: error
           retention-days: 30
+
+  train:
+    name: Train, tune and track models
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Download splits from the prepare job
+        uses: actions/download-artifact@v8
+        with:
+          name: splits
+          path: data
+
+      - name: Train models (MLflow tracking)
+        run: |
+          python src/train_model.py | tee train_summary.txt
+          {
+            echo "### Model training"
+            echo '```'
+            cat train_summary.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload MLflow runs
+        uses: actions/upload-artifact@v7
+        with:
+          name: mlflow-runs
+          path: mlruns
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Upload best model
+        uses: actions/upload-artifact@v7
+        with:
+          name: model
+          path: |
+            models/best_model.joblib
+            models/model_metadata.json
+            models/model_comparison.csv
+          if-no-files-found: error
+          retention-days: 30
+
+  commit-model:
+    name: Commit best model to the repository
+    needs: train
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Download best model
+        uses: actions/download-artifact@v8
+        with:
+          name: model
+          path: models
+
+      - name: Commit and push if the model changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add models/
+          if git diff --cached --quiet; then
+            echo "Model unchanged; nothing to commit."
+            exit 0
+          fi
+          git commit -m "Update best model from run ${{ github.run_id }} [skip ci]"
+          git pull --rebase origin main
+          git push origin HEAD:main

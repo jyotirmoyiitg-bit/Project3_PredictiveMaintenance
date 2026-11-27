@@ -1,0 +1,91 @@
+{
+  "model_name": "xgboost",
+  "estimator": "XGBClassifier",
+  "params": {
+    "subsample": 0.85,
+    "reg_lambda": 5,
+    "n_estimators": 200,
+    "min_child_weight": 5,
+    "max_depth": 3,
+    "learning_rate": 0.03,
+    "colsample_bytree": 0.6
+  },
+  "features": [
+    "engine_rpm",
+    "lub_oil_pressure",
+    "fuel_pressure",
+    "coolant_pressure",
+    "lub_oil_temp",
+    "coolant_temp"
+  ],
+  "target": "engine_condition",
+  "positive_class": 1,
+  "positive_label": "faulty",
+  "threshold": 0.467415,
+  "target_recall": 0.9,
+  "selection_metric": "cv_roc_auc",
+  "cv_folds": 5,
+  "cv": {
+    "roc_auc": {
+      "mean": 0.702974,
+      "std": 0.006243
+    },
+    "average_precision": {
+      "mean": 0.799894,
+      "std": 0.006751
+    },
+    "f1": {
+      "mean": 0.764216,
+      "std": 0.001952
+    },
+    "recall": {
+      "mean": 0.852835,
+      "std": 0.009487
+    },
+    "precision": {
+      "mean": 0.692387,
+      "std": 0.005567
+    },
+    "accuracy": {
+      "mean": 0.668203,
+      "std": 0.003743
+    }
+  },
+  "test_at_0.5": {
+    "roc_auc": 0.701809,
+    "pr_auc": 0.799766,
+    "accuracy": 0.66624,
+    "precision": 0.688947,
+    "recall": 0.857897,
+    "f1": 0.764195,
+    "tn": 490,
+    "fp": 954,
+    "fn": 350,
+    "tp": 2113
+  },
+  "test_at_threshold": {
+    "roc_auc": 0.701809,
+    "pr_auc": 0.799766,
+    "accuracy": 0.662145,
+    "precision": 0.673445,
+    "recall": 0.900934,
+    "f1": 0.770754,
+    "tn": 368,
+    "fp": 1076,
+    "fn": 244,
+    "tp": 2219
+  },
+  "n_train": 15627,
+  "n_test": 3907,
+  "dataset_sha256_lf_normalised": "31acf96048351777e8088c4cd000478315f8784e133f1a9c986ef6c552732adf",
+  "git_commit": "41fd8b348e8cf68e5be7f6141760dcb5f1b243ce",
+  "mlflow_run_id": "a505b45413f445bf86febbeb0880f46f",
+  "versions": {
+    "python": "3.14.6",
+    "scikit-learn": "1.9.1",
+    "xgboost": "3.4.1",
+    "pandas": "3.1.1",
+    "numpy": "2.5.5",
+    "joblib": "1.6.0"
+  }
+}
