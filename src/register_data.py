@@ -48,11 +48,13 @@ PLAUSIBLE_MAX = {
 
 
 def sha256_of(path: Path) -> str:
-    digest = hashlib.sha256()
-    with path.open("rb") as fh:
-        for chunk in iter(lambda: fh.read(1 << 20), b""):
-            digest.update(chunk)
-    return digest.hexdigest()
+    """SHA-256 of the file with line endings normalised to LF.
+
+    Git may check the CSV out with CRLF on Windows and LF on Linux; normalising
+    makes the fingerprint identical on every platform for the same data.
+    """
+    data = path.read_bytes().replace(b"\r\n", b"\n")
+    return hashlib.sha256(data).hexdigest()
 
 
 def validate(df: pd.DataFrame) -> tuple[list[str], list[str]]:
@@ -154,7 +156,7 @@ def build_registry(df: pd.DataFrame, path: Path) -> dict:
     return {
         "dataset": "engine_data",
         "file": file_label,
-        "sha256": sha256_of(path),
+        "sha256_lf_normalised": sha256_of(path),
         "rows": int(len(df)),
         "columns": list(df.columns),
         "features": FEATURES,
@@ -200,7 +202,7 @@ def main(argv: list[str] | None = None) -> int:
         args.registry.parent.mkdir(parents=True, exist_ok=True)
         args.registry.write_text(json.dumps(registry, indent=2) + "\n", encoding="utf-8")
         print(f"\nRegistry written: {args.registry}")
-        print(f"  sha256: {registry['sha256']}")
+        print(f"  sha256 (LF-normalised): {registry['sha256_lf_normalised']}")
 
     print(f"\nRESULT: PASSED ({len(warnings)} warning(s))")
     return 0

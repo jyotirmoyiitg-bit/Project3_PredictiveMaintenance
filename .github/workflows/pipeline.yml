@@ -1,0 +1,89 @@
+name: ML pipeline
+
+# Step 3 scope: register -> prepare (splits shared as a workflow artifact).
+# Step 4 adds: train (downloads the artifact) -> commit the best model.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "data/engine_data.csv"
+      - "data/dataset_registry.json"
+      - "src/**"
+      - "requirements.txt"
+      - ".github/workflows/pipeline.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pipeline-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHON_VERSION: "3.14"
+
+jobs:
+  register:
+    name: Register and validate dataset
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Validate dataset against the registration contract
+        run: python src/register_data.py
+
+      - name: Check the committed registry matches the data
+        run: |
+          if ! git diff --exit-code -- data/dataset_registry.json; then
+            echo "::error::data/engine_data.csv changed but data/dataset_registry.json was not regenerated. Run 'python src/register_data.py' and commit the result."
+            exit 1
+          fi
+
+  prepare:
+    name: Clean and split data
+    needs: register
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Prepare train/test splits
+        run: |
+          python src/prepare_data.py | tee prepare_summary.txt
+          {
+            echo "### Data preparation"
+            echo '```'
+            cat prepare_summary.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload splits for the training job
+        uses: actions/upload-artifact@v4
+        with:
+          name: splits
+          path: |
+            data/train.csv
+            data/test.csv
+          if-no-files-found: error
+          retention-days: 30
