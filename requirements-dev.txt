@@ -1,0 +1,7 @@
+# Notebook tooling (local only; CI installs requirements.txt)
+-r requirements.txt
+jupyter==1.1.1
+notebook==7.6.5
+ipykernel==7.4.0
+nbconvert==7.17.2
+nbformat==5.11.1

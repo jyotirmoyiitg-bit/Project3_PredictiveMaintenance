@@ -19,6 +19,9 @@ Thumbs.db
 .vscode/
 .idea/
 
+# Exported notebook HTML (regenerated for each submission; uploaded manually)
+report/*.html
+
 # Personal planning notes
 Project_implemenation.md
 
