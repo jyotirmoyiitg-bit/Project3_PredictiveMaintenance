@@ -54,6 +54,17 @@ def github(page, run_id: int) -> None:
     print("saved github_actions_history.png")
 
 
+def settle(page, app) -> None:
+    """Wait until the app has finished drawing and is not reconnecting or re-running."""
+    page.wait_for_timeout(2500)
+    for _ in range(30):
+        busy = app.get_by_text("CONNECTING").count() + app.locator('[data-testid="stStatusWidget"]').count()
+        if not busy:
+            break
+        page.wait_for_timeout(1000)
+    page.wait_for_timeout(500)
+
+
 def streamlit(page, app_url: str) -> None:
     page.set_viewport_size({"width": 1280, "height": 1080})
     page.goto(app_url, wait_until="domcontentloaded")
@@ -71,7 +82,7 @@ def streamlit(page, app_url: str) -> None:
     app.get_by_role("button", name="Predict engine condition").click()
     app.get_by_text("points vs threshold").first.wait_for(timeout=60_000)
     app.locator('[data-testid="stDataFrame"] canvas').first.wait_for(timeout=60_000)
-    page.wait_for_timeout(4000)   # let the DataFrame grid and the metric finish drawing
+    settle(page, app)
     page.screenshot(path=OUT / "streamlit_app_prediction.png")
     print("saved streamlit_app_prediction.png")
 
@@ -79,7 +90,7 @@ def streamlit(page, app_url: str) -> None:
     app.get_by_role("tab", name="Fleet batch (CSV)").click()
     app.locator('input[type="file"]').set_input_files(str(sample))
     app.get_by_text("Engines scored").first.wait_for(timeout=60_000)
-    page.wait_for_timeout(4000)
+    settle(page, app)
     page.set_viewport_size({"width": 1280, "height": 900})
     page.screenshot(path=OUT / "streamlit_app_batch.png")
     print("saved streamlit_app_batch.png")

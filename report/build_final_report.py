@@ -561,14 +561,14 @@ The screenshots were captured from the public pages after the latest pipeline ru
 and are also shown in the notebook (section 12).</p>
 {t_links}
 {h(3, "9.2", "GitHub: repository and executed workflow")}
-{fig(18, "The master folder holds data/, src/, app/, models/, tests/, notebooks/, report/ and .github/workflows/.", "80%")}
-{fig(19, "The latest run with all five jobs passed, in the order register → prepare → train → test-app → commit-model.", "80%")}
+{fig(18, "The master folder holds data/, src/, app/, models/, tests/, notebooks/, report/ and .github/workflows/.", "66%")}
+{fig(19, "The latest run with all five jobs passed, in the order register → prepare → train → test-app → commit-model.", "70%")}
 <p><b>Observations.</b> The repository shows the master folder with the <code>data</code> subfolder, the three pipeline scripts in
 <code>src</code>, the app with its dependencies file, the model committed by the pipeline and the workflow file. The executed workflow
 shows all five jobs with a green tick, and the run history (Figure 20, Appendix D) shows every run as successful.</p>
 {h(3, "9.3", "Streamlit Community Cloud: deployed app")}
-{fig(21, "The app shows the entered readings as a DataFrame and returns the decision with the fault probability.", "80%")}
-{fig(22, "The batch tab scores an uploaded CSV file, sorts the engines by risk and offers the predictions as a download.", "80%")}
+{fig(21, "The app shows the entered readings as a DataFrame and returns the decision with the fault probability.", "64%")}
+{fig(22, "The batch tab scores an uploaded CSV file, sorts the engines by risk and offers the predictions as a download.", "64%")}
 <p><b>Observations.</b> The deployed app loads the committed model and returns <i>Maintenance required</i> with a fault probability of
 {ex[1][7]} for the low-speed, high-fuel-pressure example, the same value the notebook computes from the committed model ([[T:examples]]).
 The batch tab scores a file of engines in one step.</p>
