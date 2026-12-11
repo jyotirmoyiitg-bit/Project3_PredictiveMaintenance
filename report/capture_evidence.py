@@ -38,7 +38,18 @@ def latest_successful_run() -> int:
 def github(page, run_id: int) -> None:
     page.set_viewport_size({"width": 1280, "height": 1000})
     page.goto(REPO_URL, wait_until="networkidle")
-    page.screenshot(path=OUT / "github_repository.png")
+    # The figure is about the folder structure: crop to the file-list column (the side column
+    # with About, Contributors and Languages is left out) and drop the latest-commit bar.
+    edge = page.evaluate("""() => {
+        const lc = document.querySelector('[data-testid="latest-commit"]');
+        let row = lc;
+        while (row && row.parentElement && !['TR', 'THEAD'].includes(row.tagName) && row.getAttribute('role') !== 'row'
+               && row.parentElement.getBoundingClientRect().height < 120) row = row.parentElement;
+        if (row) row.style.display = 'none';
+        const table = document.querySelector('table[aria-labelledby="folders-and-files"]') || document.querySelector('table');
+        return table ? Math.ceil(table.getBoundingClientRect().right) + 16 : 952;
+    }""")
+    page.screenshot(path=OUT / "github_repository.png", clip={"x": 0, "y": 0, "width": edge, "height": 1000})
     print("saved github_repository.png")
 
     page.set_viewport_size({"width": 1280, "height": 760})
