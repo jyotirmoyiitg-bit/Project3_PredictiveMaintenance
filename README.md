@@ -4,6 +4,8 @@ Capstone project (AIML). A model that reads six engine sensors and predicts
 whether the engine needs maintenance, with an automated GitHub Actions pipeline
 and a Streamlit app.
 
+**Live app:** https://project3-engine-predictive-maintenance.streamlit.app
+
 ## Repository layout
 
 | Path | Contents |
