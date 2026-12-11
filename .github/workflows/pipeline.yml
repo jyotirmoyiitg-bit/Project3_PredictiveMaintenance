@@ -1,8 +1,16 @@
 name: ML pipeline
 
-# register -> prepare (splits shared as the `splits` artifact) -> train (MLflow
-# tracking, best model uploaded as the `model` artifact) -> commit-model (pushes
-# models/ back to main with [skip ci]; models/ is not a trigger path either).
+# End-to-end automation. Every push to main that touches the data, the code, the
+# app or this file runs:
+#
+#   register      validate the dataset against the registration contract
+#   prepare       clean and split; train.csv/test.csv shared as the `splits` artifact
+#   train         tune six models with MLflow tracking; best model shared as the `model` artifact
+#   test-app      run the Streamlit app headless against the new model, with the app's own dependencies
+#   commit-model  push models/ back to main ([skip ci]; models/ is not a trigger path either)
+#
+# Streamlit Community Cloud watches main, so the pushed model and any app change
+# are redeployed without a manual step.
 
 on:
   push:
@@ -11,12 +19,19 @@ on:
       - "data/engine_data.csv"
       - "data/dataset_registry.json"
       - "src/**"
+      - "app/**"
+      - "tests/**"
       - "requirements.txt"
       - ".github/workflows/pipeline.yml"
   workflow_dispatch:
 
 permissions:
   contents: read
+
+# Explicit bash runs with `-eo pipefail`, so a failing script is not hidden by `| tee`.
+defaults:
+  run:
+    shell: bash
 
 concurrency:
   group: pipeline-${{ github.ref }}
@@ -135,16 +150,47 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: model
-          path: |
-            models/best_model.joblib
-            models/model_metadata.json
-            models/model_comparison.csv
+          path: models/
           if-no-files-found: error
           retention-days: 30
 
+  test-app:
+    name: Test the Streamlit app with the new model
+    needs: train
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: app/requirements.txt
+
+      - name: Install the app's deployment dependencies
+        run: pip install -r app/requirements.txt pytest==9.2.0
+
+      - name: Download the model from the train job
+        uses: actions/download-artifact@v8
+        with:
+          name: model
+          path: models
+
+      - name: Run the app smoke tests
+        run: |
+          python -m pytest tests -v | tee app_tests.txt
+          {
+            echo "### Streamlit app smoke tests"
+            echo '```'
+            cat app_tests.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
   commit-model:
     name: Commit best model to the repository
-    needs: train
+    needs: [train, test-app]
     runs-on: ubuntu-latest
     if: github.ref == 'refs/heads/main'
     permissions:
@@ -163,11 +209,12 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add models/
+          git add --all models/
           if git diff --cached --quiet; then
-            echo "Model unchanged; nothing to commit."
+            echo "Model unchanged; nothing to commit." | tee -a "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
           git commit -m "Update best model from run ${{ github.run_id }} [skip ci]"
           git pull --rebase origin main
           git push origin HEAD:main
+          echo "Pushed $(git rev-parse --short HEAD) to main: $(git log -1 --pretty=%s)" | tee -a "$GITHUB_STEP_SUMMARY"

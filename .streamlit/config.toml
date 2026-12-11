@@ -1,0 +1,6 @@
+# Light theme so the app looks the same for every user and in screenshots.
+[theme]
+base = "light"
+
+[browser]
+gatherUsageStats = false

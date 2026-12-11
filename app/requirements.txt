@@ -1,0 +1,9 @@
+# Dependencies of the Streamlit app (used by Streamlit Community Cloud).
+# Versions match requirements.txt so the committed model loads with the
+# libraries it was trained with.
+streamlit==1.68.0
+numpy==2.5.5
+pandas==3.1.1
+scikit-learn==1.9.1
+xgboost==3.4.1
+joblib==1.6.0

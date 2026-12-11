@@ -6,3 +6,5 @@ ipykernel==7.4.0
 nbconvert==7.17.2
 nbformat==5.11.1
 PyYAML==6.0.4
+streamlit==1.68.0
+pytest==9.2.0

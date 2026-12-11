@@ -21,7 +21,10 @@ One parent run per candidate (best parameters, CV mean/std, test metrics) with
 one nested child run per tried parameter set (all tuned parameters, CV scores).
 
 Outputs:
-  models/best_model.joblib     fitted best estimator
+  models/best_model.joblib     fitted best estimator (pickle; tied to the platform it was written on)
+  models/best_model_xgb.ubj    the same model in XGBoost's portable format, written only when
+                               the best model is XGBoost (a pickled booster trained on the
+                               Linux runner could not be loaded on Windows); the app loads this
   models/model_metadata.json   features, threshold, metrics, versions
   models/model_comparison.csv  one row per candidate
 
@@ -69,6 +72,9 @@ DEFAULT_DATA_DIR = REPO_ROOT / "data"
 DEFAULT_MODELS_DIR = REPO_ROOT / "models"
 DEFAULT_MLRUNS_DIR = REPO_ROOT / "mlruns"
 REGISTRY = REPO_ROOT / "data" / "dataset_registry.json"
+
+MODEL_FILE = "best_model.joblib"
+PORTABLE_XGB_FILE = "best_model_xgb.ubj"
 
 EXPERIMENT = "engine-predictive-maintenance"
 CV_FOLDS = 5
@@ -299,13 +305,21 @@ def save_best(best: dict, table: pd.DataFrame, models_dir: Path, n_train: int, n
               target_recall: float) -> dict:
     """Write the fitted model, its metadata and the comparison table."""
     models_dir.mkdir(parents=True, exist_ok=True)
-    joblib.dump(best["model"], models_dir / "best_model.joblib")
+    joblib.dump(best["model"], models_dir / MODEL_FILE)
+    # XGBoost pickles are not portable across platforms; its own UBJSON format is.
+    portable = models_dir / PORTABLE_XGB_FILE
+    if isinstance(best["model"], XGBClassifier):
+        best["model"].save_model(portable)
+    else:
+        portable.unlink(missing_ok=True)
     table.to_csv(models_dir / "model_comparison.csv", index=False, float_format="%.6f")
     metadata = {
         "model_name": best["name"],
         "estimator": type(best["model"]).__name__,
         "params": {k: (v if isinstance(v, (int, float, str, bool, type(None))) else str(v))
                    for k, v in best["params"].items()},
+        "model_file": MODEL_FILE,
+        "portable_model_file": PORTABLE_XGB_FILE if portable.is_file() else None,
         "features": FEATURES,
         "target": TARGET,
         "positive_class": 1,
@@ -327,6 +341,16 @@ def save_best(best: dict, table: pd.DataFrame, models_dir: Path, n_train: int, n
     }
     (models_dir / "model_metadata.json").write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
     return metadata
+
+
+def load_saved_model(models_dir: Path = DEFAULT_MODELS_DIR):
+    """Load the saved best model: the portable XGBoost file when the metadata names one, else the pickle."""
+    metadata = json.loads((models_dir / "model_metadata.json").read_text(encoding="utf-8"))
+    if metadata.get("portable_model_file"):
+        model = XGBClassifier()
+        model.load_model(models_dir / metadata["portable_model_file"])
+        return model
+    return joblib.load(models_dir / metadata.get("model_file", MODEL_FILE))
 
 
 def train(data_dir: Path = DEFAULT_DATA_DIR, models_dir: Path | None = DEFAULT_MODELS_DIR,
@@ -365,8 +389,9 @@ def train(data_dir: Path = DEFAULT_DATA_DIR, models_dir: Path | None = DEFAULT_M
         metadata = save_best(best, table, models_dir, len(X_train), len(X_test), target_recall)
         with mlflow.start_run(run_id=best["run_id"]):
             mlflow.set_tag("best_model", "true")
-            for f in ("best_model.joblib", "model_metadata.json", "model_comparison.csv"):
-                mlflow.log_artifact(str(models_dir / f))
+            for f in (MODEL_FILE, PORTABLE_XGB_FILE, "model_metadata.json", "model_comparison.csv"):
+                if (models_dir / f).is_file():
+                    mlflow.log_artifact(str(models_dir / f))
     return table, best, metadata
 
 
