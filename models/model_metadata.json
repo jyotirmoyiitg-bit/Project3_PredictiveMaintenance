@@ -10,6 +10,8 @@
     "learning_rate": 0.03,
     "colsample_bytree": 0.6
   },
+  "model_file": "best_model.joblib",
+  "portable_model_file": "best_model_xgb.ubj",
   "features": [
     "engine_rpm",
     "lub_oil_pressure",
@@ -78,8 +80,8 @@
   "n_train": 15627,
   "n_test": 3907,
   "dataset_sha256_lf_normalised": "31acf96048351777e8088c4cd000478315f8784e133f1a9c986ef6c552732adf",
-  "git_commit": "729850f1af8eabf60a29efa6d247c4de0dd8b057",
-  "mlflow_run_id": "b04a8f7768cc4075ae1f2cf4172f9b54",
+  "git_commit": "cdbdc260efade06ec28c465095aeb2c37b8abf3d",
+  "mlflow_run_id": "987628d8c3624ffdb84e4b03acd7d732",
   "versions": {
     "python": "3.14.10",
     "scikit-learn": "1.9.1",
