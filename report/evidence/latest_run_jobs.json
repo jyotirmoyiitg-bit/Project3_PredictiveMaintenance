@@ -2,21 +2,21 @@
  "total_count": 5,
  "jobs": [
   {
-   "id": 149862759461,
-   "run_id": 48749892381,
+   "id": 150463674876,
+   "run_id": 48922138401,
    "workflow_name": "ML pipeline",
    "head_branch": "main",
-   "run_url": "https://api.github.com/repos/jyotirmoyiitg-bit/Project3_PredictiveMaintenance/actions/runs/48749892381",
+   "run_url": "https://api.github.com/repos/jyotirmoyiitg-bit/Project3_PredictiveMaintenance/actions/runs/48922138401",
    "run_attempt": 1,
-   "node_id": "CR_kwDOV9r33M8AAAAi5IQ8JQ",
-   "head_sha": "cdbdc260efade06ec28c465095aeb2c37b8abf3d",
-   "url": "https://api.github.com/repos/jyotirmoyiitg-bit/Project3_PredictiveMaintenance/actions/jobs/149862759461",
-   "html_url": "https://github.com/jyotirmoyiitg-bit/Project3_PredictiveMaintenance/actions/runs/48749892381/job/149862759461",
+   "node_id": "CR_kwDOV9r33M8AAAAjCFV5_A",
+   "head_sha": "dfd1394efde898a91b74cd7c15bb809d214fd8a8",
+   "url": "https://api.github.com/repos/jyotirmoyiitg-bit/Project3_PredictiveMaintenance/actions/jobs/150463674876",
+   "html_url": "https://github.com/jyotirmoyiitg-bit/Project3_PredictiveMaintenance/actions/runs/48922138401/job/150463674876",
    "status": "completed",
    "conclusion": "success",
-   "created_at": "2026-12-11T08:59:56Z",
-   "started_at": "2026-12-11T09:00:00Z",
-   "completed_at": "2026-12-11T09:01:08Z",
+   "created_at": "2026-12-12T02:56:08Z",
+   "started_at": "2026-12-12T02:56:11Z",
+   "completed_at": "2026-12-12T02:56:59Z",
    "name": "Register and validate dataset",
    "steps": [
     {
@@ -24,99 +24,99 @@
      "status": "completed",
      "conclusion": "success",
      "number": 1,
-     "started_at": "2026-12-11T09:00:01Z",
-     "completed_at": "2026-12-11T09:00:01Z"
+     "started_at": "2026-12-12T02:56:11Z",
+     "completed_at": "2026-12-12T02:56:12Z"
     },
     {
      "name": "Check out repository",
      "status": "completed",
      "conclusion": "success",
      "number": 2,
-     "started_at": "2026-12-11T09:00:01Z",
-     "completed_at": "2026-12-11T09:00:03Z"
+     "started_at": "2026-12-12T02:56:12Z",
+     "completed_at": "2026-12-12T02:56:14Z"
     },
     {
      "name": "Set up Python",
      "status": "completed",
      "conclusion": "success",
      "number": 3,
-     "started_at": "2026-12-11T09:00:03Z",
-     "completed_at": "2026-12-11T09:00:05Z"
+     "started_at": "2026-12-12T02:56:14Z",
+     "completed_at": "2026-12-12T02:56:19Z"
     },
     {
      "name": "Install dependencies",
      "status": "completed",
      "conclusion": "success",
      "number": 4,
-     "started_at": "2026-12-11T09:00:05Z",
-     "completed_at": "2026-12-11T09:01:02Z"
+     "started_at": "2026-12-12T02:56:19Z",
+     "completed_at": "2026-12-12T02:56:56Z"
     },
     {
      "name": "Validate dataset against the registration contract",
      "status": "completed",
      "conclusion": "success",
      "number": 5,
-     "started_at": "2026-12-11T09:01:02Z",
-     "completed_at": "2026-12-11T09:01:03Z"
+     "started_at": "2026-12-12T02:56:56Z",
+     "completed_at": "2026-12-12T02:56:57Z"
     },
     {
      "name": "Check the committed registry matches the data",
      "status": "completed",
      "conclusion": "success",
      "number": 6,
-     "started_at": "2026-12-11T09:01:03Z",
-     "completed_at": "2026-12-11T09:01:03Z"
+     "started_at": "2026-12-12T02:56:57Z",
+     "completed_at": "2026-12-12T02:56:57Z"
     },
     {
      "name": "Post Set up Python",
      "status": "completed",
      "conclusion": "success",
      "number": 11,
-     "started_at": "2026-12-11T09:01:03Z",
-     "completed_at": "2026-12-11T09:01:06Z"
+     "started_at": "2026-12-12T02:56:57Z",
+     "completed_at": "2026-12-12T02:56:57Z"
     },
     {
      "name": "Post Check out repository",
      "status": "completed",
      "conclusion": "success",
      "number": 12,
-     "started_at": "2026-12-11T09:01:06Z",
-     "completed_at": "2026-12-11T09:01:06Z"
+     "started_at": "2026-12-12T02:56:57Z",
+     "completed_at": "2026-12-12T02:56:57Z"
     },
     {
      "name": "Complete job",
      "status": "completed",
      "conclusion": "success",
      "number": 13,
-     "started_at": "2026-12-11T09:01:06Z",
-     "completed_at": "2026-12-11T09:01:06Z"
+     "started_at": "2026-12-12T02:56:57Z",
+     "completed_at": "2026-12-12T02:56:57Z"
     }
    ],
-   "check_run_url": "https://api.github.com/repos/jyotirmoyiitg-bit/Project3_PredictiveMaintenance/check-runs/149862759461",
+   "check_run_url": "https://api.github.com/repos/jyotirmoyiitg-bit/Project3_PredictiveMaintenance/check-runs/150463674876",
    "labels": [
     "ubuntu-latest"
    ],
-   "runner_id": 1000000595,
-   "runner_name": "GitHub Actions 1000000595",
+   "runner_id": 1000000600,
+   "runner_name": "GitHub Actions 1000000600",
    "runner_group_id": 0,
    "runner_group_name": "GitHub Actions"
   },
   {
-   "id": 149863408912,
-   "run_id": 48749892381,
+   "id": 150463939348,
+   "run_id": 48922138401,
    "workflow_name": "ML pipeline",
    "head_branch": "main",
-   "run_url": "https://api.github.com/repos/jyotirmoyiitg-bit/Project3_PredictiveMaintenance/actions/runs/48749892381",
+   "run_url": "https://api.github.com/repos/jyotirmoyiitg-bit/Project3_PredictiveMaintenance/actions/runs/48922138401",
    "run_attempt": 1,
-   "node_id": "CR_kwDOV9r33M8AAAAi5I4lEA",
-   "head_sha": "cdbdc260efade06ec28c465095aeb2c37b8abf3d",
-   "url": "https://api.github.com/repos/jyotirmoyiitg-bit/Project3_PredictiveMaintenance/actions/jobs/149863408912",
-   "html_url": "https://github.com/jyotirmoyiitg-bit/Project3_PredictiveMaintenance/actions/runs/48749892381/job/149863408912",
+   "node_id": "CR_kwDOV9r33M8AAAAjCFmDFA",
+   "head_sha": "dfd1394efde898a91b74cd7c15bb809d214fd8a8",
+   "url": "https://api.github.com/repos/jyotirmoyiitg-bit/Project3_PredictiveMaintenance/actions/jobs/150463939348",
+   "html_url": "https://github.com/jyotirmoyiitg-bit/Project3_PredictiveMaintenance/actions/runs/48922138401/job/150463939348",
    "status": "completed",
    "conclusion": "success",
-   "created_at": "2026-12-11T09:01:09Z",
-   "started_at": "2026-12-11T09:01:11Z",
-   "completed_at": "2026-12-11T09:02:20Z",
+   "created_at": "2026-12-12T02:57:00Z",
+   "started_at": "2026-12-12T02:57:02Z",
+   "completed_at": "2026-12-12T02:57:48Z",
    "name": "Clean and split data",
    "steps": [
     {
@@ -124,99 +124,99 @@
      "status": "completed",
      "conclusion": "success",
      "number": 1,
-     "started_at": "2026-12-11T09:01:12Z",
-     "completed_at": "2026-12-11T09:01:13Z"
+     "started_at": "2026-12-12T02:57:03Z",
+     "completed_at": "2026-12-12T02:57:03Z"
     },
     {
      "name": "Check out repository",
      "status": "completed",
      "conclusion": "success",
      "number": 2,
-     "started_at": "2026-12-11T09:01:13Z",
-     "completed_at": "2026-12-11T09:01:15Z"
+     "started_at": "2026-12-12T02:57:03Z",
+     "completed_at": "2026-12-12T02:57:05Z"
     },
     {
      "name": "Set up Python",
      "status": "completed",
      "conclusion": "success",
      "number": 3,
-     "started_at": "2026-12-11T09:01:15Z",
-     "completed_at": "2026-12-11T09:01:22Z"
+     "started_at": "2026-12-12T02:57:05Z",
+     "completed_at": "2026-12-12T02:57:11Z"
     },
     {
      "name": "Install dependencies",
      "status": "completed",
      "conclusion": "success",
      "number": 4,
-     "started_at": "2026-12-11T09:01:22Z",
-     "completed_at": "2026-12-11T09:02:13Z"
+     "started_at": "2026-12-12T02:57:11Z",
+     "completed_at": "2026-12-12T02:57:43Z"
     },
     {
      "name": "Prepare train/test splits",
      "status": "completed",
      "conclusion": "success",
      "number": 5,
-     "started_at": "2026-12-11T09:02:13Z",
-     "completed_at": "2026-12-11T09:02:15Z"
+     "started_at": "2026-12-12T02:57:43Z",
+     "completed_at": "2026-12-12T02:57:45Z"
     },
     {
      "name": "Upload splits for the training job",
      "status": "completed",
      "conclusion": "success",
      "number": 6,
-     "started_at": "2026-12-11T09:02:15Z",
-     "completed_at": "2026-12-11T09:02:17Z"
+     "started_at": "2026-12-12T02:57:45Z",
+     "completed_at": "2026-12-12T02:57:46Z"
     },
     {
      "name": "Post Set up Python",
      "status": "completed",
      "conclusion": "success",
      "number": 11,
-     "started_at": "2026-12-11T09:02:17Z",
-     "completed_at": "2026-12-11T09:02:17Z"
+     "started_at": "2026-12-12T02:57:46Z",
+     "completed_at": "2026-12-12T02:57:46Z"
     },
     {
      "name": "Post Check out repository",
      "status": "completed",
      "conclusion": "success",
      "number": 12,
-     "started_at": "2026-12-11T09:02:17Z",
-     "completed_at": "2026-12-11T09:02:17Z"
+     "started_at": "2026-12-12T02:57:46Z",
+     "completed_at": "2026-12-12T02:57:46Z"
     },
     {
      "name": "Complete job",
      "status": "completed",
      "conclusion": "success",
      "number": 13,
-     "started_at": "2026-12-11T09:02:17Z",
-     "completed_at": "2026-12-11T09:02:17Z"
+     "started_at": "2026-12-12T02:57:46Z",
+     "completed_at": "2026-12-12T02:57:46Z"
     }
    ],
-   "check_run_url": "https://api.github.com/repos/jyotirmoyiitg-bit/Project3_PredictiveMaintenance/check-runs/149863408912",
+   "check_run_url": "https://api.github.com/repos/jyotirmoyiitg-bit/Project3_PredictiveMaintenance/check-runs/150463939348",
    "labels": [
     "ubuntu-latest"
    ],
-   "runner_id": 1000000596,
-   "runner_name": "GitHub Actions 1000000596",
+   "runner_id": 1000000601,
+   "runner_name": "GitHub Actions 1000000601",
    "runner_group_id": 0,
    "runner_group_name": "GitHub Actions"
   },
   {
-   "id": 149864042551,
-   "run_id": 48749892381,
+   "id": 150464192688,
+   "run_id": 48922138401,
    "workflow_name": "ML pipeline",
    "head_branch": "main",
-   "run_url": "https://api.github.com/repos/jyotirmoyiitg-bit/Project3_PredictiveMaintenance/actions/runs/48749892381",
+   "run_url": "https://api.github.com/repos/jyotirmoyiitg-bit/Project3_PredictiveMaintenance/actions/runs/48922138401",
    "run_attempt": 1,
-   "node_id": "CR_kwDOV9r33M8AAAAi5JfQNw",
-   "head_sha": "cdbdc260efade06ec28c465095aeb2c37b8abf3d",
-   "url": "https://api.github.com/repos/jyotirmoyiitg-bit/Project3_PredictiveMaintenance/actions/jobs/149864042551",
-   "html_url": "https://github.com/jyotirmoyiitg-bit/Project3_PredictiveMaintenance/actions/runs/48749892381/job/149864042551",
+   "node_id": "CR_kwDOV9r33M8AAAAjCF1gsA",
+   "head_sha": "dfd1394efde898a91b74cd7c15bb809d214fd8a8",
+   "url": "https://api.github.com/repos/jyotirmoyiitg-bit/Project3_PredictiveMaintenance/actions/jobs/150464192688",
+   "html_url": "https://github.com/jyotirmoyiitg-bit/Project3_PredictiveMaintenance/actions/runs/48922138401/job/150464192688",
    "status": "completed",
    "conclusion": "success",
-   "created_at": "2026-12-11T09:02:20Z",
-   "started_at": "2026-12-11T09:02:23Z",
-   "completed_at": "2026-12-11T09:10:14Z",
+   "created_at": "2026-12-12T02:57:49Z",
+   "started_at": "2026-12-12T02:57:52Z",
+   "completed_at": "2026-12-12T03:05:16Z",
    "name": "Train, tune and track models",
    "steps": [
     {
@@ -224,115 +224,115 @@
      "status": "completed",
      "conclusion": "success",
      "number": 1,
-     "started_at": "2026-12-11T09:02:24Z",
-     "completed_at": "2026-12-11T09:02:25Z"
+     "started_at": "2026-12-12T02:57:53Z",
+     "completed_at": "2026-12-12T02:57:54Z"
     },
     {
      "name": "Check out repository",
      "status": "completed",
      "conclusion": "success",
      "number": 2,
-     "started_at": "2026-12-11T09:02:25Z",
-     "completed_at": "2026-12-11T09:02:27Z"
+     "started_at": "2026-12-12T02:57:54Z",
+     "completed_at": "2026-12-12T02:57:56Z"
     },
     {
      "name": "Set up Python",
      "status": "completed",
      "conclusion": "success",
      "number": 3,
-     "started_at": "2026-12-11T09:02:27Z",
-     "completed_at": "2026-12-11T09:02:32Z"
+     "started_at": "2026-12-12T02:57:56Z",
+     "completed_at": "2026-12-12T02:58:02Z"
     },
     {
      "name": "Install dependencies",
      "status": "completed",
      "conclusion": "success",
      "number": 4,
-     "started_at": "2026-12-11T09:02:32Z",
-     "completed_at": "2026-12-11T09:03:23Z"
+     "started_at": "2026-12-12T02:58:02Z",
+     "completed_at": "2026-12-12T02:58:51Z"
     },
     {
      "name": "Download splits from the prepare job",
      "status": "completed",
      "conclusion": "success",
      "number": 5,
-     "started_at": "2026-12-11T09:03:23Z",
-     "completed_at": "2026-12-11T09:03:25Z"
+     "started_at": "2026-12-12T02:58:51Z",
+     "completed_at": "2026-12-12T02:58:52Z"
     },
     {
      "name": "Train models (MLflow tracking)",
      "status": "completed",
      "conclusion": "success",
      "number": 6,
-     "started_at": "2026-12-11T09:03:25Z",
-     "completed_at": "2026-12-11T09:10:08Z"
+     "started_at": "2026-12-12T02:58:52Z",
+     "completed_at": "2026-12-12T03:05:09Z"
     },
     {
      "name": "Upload MLflow runs",
      "status": "completed",
      "conclusion": "success",
      "number": 7,
-     "started_at": "2026-12-11T09:10:08Z",
-     "completed_at": "2026-12-11T09:10:10Z"
+     "started_at": "2026-12-12T03:05:09Z",
+     "completed_at": "2026-12-12T03:05:11Z"
     },
     {
      "name": "Upload best model",
      "status": "completed",
      "conclusion": "success",
      "number": 8,
-     "started_at": "2026-12-11T09:10:10Z",
-     "completed_at": "2026-12-11T09:10:11Z"
+     "started_at": "2026-12-12T03:05:11Z",
+     "completed_at": "2026-12-12T03:05:13Z"
     },
     {
      "name": "Post Set up Python",
      "status": "completed",
      "conclusion": "success",
      "number": 15,
-     "started_at": "2026-12-11T09:10:11Z",
-     "completed_at": "2026-12-11T09:10:11Z"
+     "started_at": "2026-12-12T03:05:13Z",
+     "completed_at": "2026-12-12T03:05:13Z"
     },
     {
      "name": "Post Check out repository",
      "status": "completed",
      "conclusion": "success",
      "number": 16,
-     "started_at": "2026-12-11T09:10:11Z",
-     "completed_at": "2026-12-11T09:10:12Z"
+     "started_at": "2026-12-12T03:05:13Z",
+     "completed_at": "2026-12-12T03:05:13Z"
     },
     {
      "name": "Complete job",
      "status": "completed",
      "conclusion": "success",
      "number": 17,
-     "started_at": "2026-12-11T09:10:12Z",
-     "completed_at": "2026-12-11T09:10:12Z"
+     "started_at": "2026-12-12T03:05:13Z",
+     "completed_at": "2026-12-12T03:05:13Z"
     }
    ],
-   "check_run_url": "https://api.github.com/repos/jyotirmoyiitg-bit/Project3_PredictiveMaintenance/check-runs/149864042551",
+   "check_run_url": "https://api.github.com/repos/jyotirmoyiitg-bit/Project3_PredictiveMaintenance/check-runs/150464192688",
    "labels": [
     "ubuntu-latest"
    ],
-   "runner_id": 1000000597,
-   "runner_name": "GitHub Actions 1000000597",
+   "runner_id": 1000000602,
+   "runner_name": "GitHub Actions 1000000602",
    "runner_group_id": 0,
    "runner_group_name": "GitHub Actions"
   },
   {
-   "id": 149868246873,
-   "run_id": 48749892381,
+   "id": 150466620956,
+   "run_id": 48922138401,
    "workflow_name": "ML pipeline",
    "head_branch": "main",
-   "run_url": "https://api.github.com/repos/jyotirmoyiitg-bit/Project3_PredictiveMaintenance/actions/runs/48749892381",
+   "run_url": "https://api.github.com/repos/jyotirmoyiitg-bit/Project3_PredictiveMaintenance/actions/runs/48922138401",
    "run_attempt": 1,
-   "node_id": "CR_kwDOV9r33M8AAAAi5Nf3WQ",
-   "head_sha": "cdbdc260efade06ec28c465095aeb2c37b8abf3d",
-   "url": "https://api.github.com/repos/jyotirmoyiitg-bit/Project3_PredictiveMaintenance/actions/jobs/149868246873",
-   "html_url": "https://github.com/jyotirmoyiitg-bit/Project3_PredictiveMaintenance/actions/runs/48749892381/job/149868246873",
+   "node_id": "CR_kwDOV9r33M8AAAAjCIJuHA",
+   "head_sha": "dfd1394efde898a91b74cd7c15bb809d214fd8a8",
+   "url": "https://api.github.com/repos/jyotirmoyiitg-bit/Project3_PredictiveMaintenance/actions/jobs/150466620956",
+   "html_url": "https://github.com/jyotirmoyiitg-bit/Project3_PredictiveMaintenance/actions/runs/48922138401/job/150466620956",
    "status": "completed",
    "conclusion": "success",
-   "created_at": "2026-12-11T09:10:14Z",
-   "started_at": "2026-12-11T09:10:18Z",
-   "completed_at": "2026-12-11T09:11:08Z",
+   "created_at": "2026-12-12T03:05:16Z",
+   "started_at": "2026-12-12T03:05:18Z",
+   "completed_at": "2026-12-12T03:06:08Z",
    "name": "Test the Streamlit app with the new model",
    "steps": [
     {
@@ -340,99 +340,99 @@
      "status": "completed",
      "conclusion": "success",
      "number": 1,
-     "started_at": "2026-12-11T09:10:18Z",
-     "completed_at": "2026-12-11T09:10:21Z"
+     "started_at": "2026-12-12T03:05:19Z",
+     "completed_at": "2026-12-12T03:05:20Z"
     },
     {
      "name": "Check out repository",
      "status": "completed",
      "conclusion": "success",
      "number": 2,
-     "started_at": "2026-12-11T09:10:21Z",
-     "completed_at": "2026-12-11T09:10:26Z"
+     "started_at": "2026-12-12T03:05:20Z",
+     "completed_at": "2026-12-12T03:05:22Z"
     },
     {
      "name": "Set up Python",
      "status": "completed",
      "conclusion": "success",
      "number": 3,
-     "started_at": "2026-12-11T09:10:26Z",
-     "completed_at": "2026-12-11T09:10:36Z"
+     "started_at": "2026-12-12T03:05:22Z",
+     "completed_at": "2026-12-12T03:05:28Z"
     },
     {
      "name": "Install the app's deployment dependencies",
      "status": "completed",
      "conclusion": "success",
      "number": 4,
-     "started_at": "2026-12-11T09:10:36Z",
-     "completed_at": "2026-12-11T09:10:57Z"
+     "started_at": "2026-12-12T03:05:28Z",
+     "completed_at": "2026-12-12T03:06:00Z"
     },
     {
      "name": "Download the model from the train job",
      "status": "completed",
      "conclusion": "success",
      "number": 5,
-     "started_at": "2026-12-11T09:10:57Z",
-     "completed_at": "2026-12-11T09:10:59Z"
+     "started_at": "2026-12-12T03:06:00Z",
+     "completed_at": "2026-12-12T03:06:01Z"
     },
     {
      "name": "Run the app smoke tests",
      "status": "completed",
      "conclusion": "success",
      "number": 6,
-     "started_at": "2026-12-11T09:10:59Z",
-     "completed_at": "2026-12-11T09:11:02Z"
+     "started_at": "2026-12-12T03:06:01Z",
+     "completed_at": "2026-12-12T03:06:06Z"
     },
     {
      "name": "Post Set up Python",
      "status": "completed",
      "conclusion": "success",
      "number": 11,
-     "started_at": "2026-12-11T09:11:02Z",
-     "completed_at": "2026-12-11T09:11:06Z"
+     "started_at": "2026-12-12T03:06:06Z",
+     "completed_at": "2026-12-12T03:06:06Z"
     },
     {
      "name": "Post Check out repository",
      "status": "completed",
      "conclusion": "success",
      "number": 12,
-     "started_at": "2026-12-11T09:11:06Z",
-     "completed_at": "2026-12-11T09:11:06Z"
+     "started_at": "2026-12-12T03:06:06Z",
+     "completed_at": "2026-12-12T03:06:06Z"
     },
     {
      "name": "Complete job",
      "status": "completed",
      "conclusion": "success",
      "number": 13,
-     "started_at": "2026-12-11T09:11:06Z",
-     "completed_at": "2026-12-11T09:11:06Z"
+     "started_at": "2026-12-12T03:06:06Z",
+     "completed_at": "2026-12-12T03:06:06Z"
     }
    ],
-   "check_run_url": "https://api.github.com/repos/jyotirmoyiitg-bit/Project3_PredictiveMaintenance/check-runs/149868246873",
+   "check_run_url": "https://api.github.com/repos/jyotirmoyiitg-bit/Project3_PredictiveMaintenance/check-runs/150466620956",
    "labels": [
     "ubuntu-latest"
    ],
-   "runner_id": 1000000598,
-   "runner_name": "GitHub Actions 1000000598",
+   "runner_id": 1000000603,
+   "runner_name": "GitHub Actions 1000000603",
    "runner_group_id": 0,
    "runner_group_name": "GitHub Actions"
   },
   {
-   "id": 149868735195,
-   "run_id": 48749892381,
+   "id": 150466911237,
+   "run_id": 48922138401,
    "workflow_name": "ML pipeline",
    "head_branch": "main",
-   "run_url": "https://api.github.com/repos/jyotirmoyiitg-bit/Project3_PredictiveMaintenance/actions/runs/48749892381",
+   "run_url": "https://api.github.com/repos/jyotirmoyiitg-bit/Project3_PredictiveMaintenance/actions/runs/48922138401",
    "run_attempt": 1,
-   "node_id": "CR_kwDOV9r33M8AAAAi5N9q2w",
-   "head_sha": "cdbdc260efade06ec28c465095aeb2c37b8abf3d",
-   "url": "https://api.github.com/repos/jyotirmoyiitg-bit/Project3_PredictiveMaintenance/actions/jobs/149868735195",
-   "html_url": "https://github.com/jyotirmoyiitg-bit/Project3_PredictiveMaintenance/actions/runs/48749892381/job/149868735195",
+   "node_id": "CR_kwDOV9r33M8AAAAjCIbcBQ",
+   "head_sha": "dfd1394efde898a91b74cd7c15bb809d214fd8a8",
+   "url": "https://api.github.com/repos/jyotirmoyiitg-bit/Project3_PredictiveMaintenance/actions/jobs/150466911237",
+   "html_url": "https://github.com/jyotirmoyiitg-bit/Project3_PredictiveMaintenance/actions/runs/48922138401/job/150466911237",
    "status": "completed",
    "conclusion": "success",
-   "created_at": "2026-12-11T09:11:08Z",
-   "started_at": "2026-12-11T09:11:11Z",
-   "completed_at": "2026-12-11T09:11:20Z",
+   "created_at": "2026-12-12T03:06:09Z",
+   "started_at": "2026-12-12T03:06:11Z",
+   "completed_at": "2026-12-12T03:06:18Z",
    "name": "Commit best model to the repository",
    "steps": [
     {
@@ -440,56 +440,56 @@
      "status": "completed",
      "conclusion": "success",
      "number": 1,
-     "started_at": "2026-12-11T09:11:12Z",
-     "completed_at": "2026-12-11T09:11:13Z"
+     "started_at": "2026-12-12T03:06:12Z",
+     "completed_at": "2026-12-12T03:06:13Z"
     },
     {
      "name": "Check out repository",
      "status": "completed",
      "conclusion": "success",
      "number": 2,
-     "started_at": "2026-12-11T09:11:13Z",
-     "completed_at": "2026-12-11T09:11:15Z"
+     "started_at": "2026-12-12T03:06:13Z",
+     "completed_at": "2026-12-12T03:06:14Z"
     },
     {
      "name": "Download best model",
      "status": "completed",
      "conclusion": "success",
      "number": 3,
-     "started_at": "2026-12-11T09:11:15Z",
-     "completed_at": "2026-12-11T09:11:16Z"
+     "started_at": "2026-12-12T03:06:14Z",
+     "completed_at": "2026-12-12T03:06:15Z"
     },
     {
      "name": "Commit and push if the model changed",
      "status": "completed",
      "conclusion": "success",
      "number": 4,
-     "started_at": "2026-12-11T09:11:16Z",
-     "completed_at": "2026-12-11T09:11:18Z"
+     "started_at": "2026-12-12T03:06:15Z",
+     "completed_at": "2026-12-12T03:06:16Z"
     },
     {
      "name": "Post Check out repository",
      "status": "completed",
      "conclusion": "success",
      "number": 8,
-     "started_at": "2026-12-11T09:11:18Z",
-     "completed_at": "2026-12-11T09:11:18Z"
+     "started_at": "2026-12-12T03:06:16Z",
+     "completed_at": "2026-12-12T03:06:17Z"
     },
     {
      "name": "Complete job",
      "status": "completed",
      "conclusion": "success",
      "number": 9,
-     "started_at": "2026-12-11T09:11:18Z",
-     "completed_at": "2026-12-11T09:11:18Z"
+     "started_at": "2026-12-12T03:06:17Z",
+     "completed_at": "2026-12-12T03:06:17Z"
     }
    ],
-   "check_run_url": "https://api.github.com/repos/jyotirmoyiitg-bit/Project3_PredictiveMaintenance/check-runs/149868735195",
+   "check_run_url": "https://api.github.com/repos/jyotirmoyiitg-bit/Project3_PredictiveMaintenance/check-runs/150466911237",
    "labels": [
     "ubuntu-latest"
    ],
-   "runner_id": 1000000599,
-   "runner_name": "GitHub Actions 1000000599",
+   "runner_id": 1000000604,
+   "runner_name": "GitHub Actions 1000000604",
    "runner_group_id": 0,
    "runner_group_name": "GitHub Actions"
   }

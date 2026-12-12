@@ -530,15 +530,15 @@ def workflow() -> str:
 {t_jobs}
 {t_runs}
 {t_bot}
-<p><b>Observations.</b> The workflow has run {len(RUNS)} times on GitHub and every run succeeded. The latest run was started by the push of the
-Streamlit app and executed all {len(rows)} jobs in {_secs(LATEST['run_started_at'], LATEST['updated_at']) / 60:.1f} minutes, most of it
+<p><b>Observations.</b> The workflow has run {len(RUNS)} times on GitHub and every run succeeded. The latest run executed all {len(rows)} jobs on the
+final version of the repository in {_secs(LATEST['run_started_at'], LATEST['updated_at']) / 60:.1f} minutes, most of it
 training. The pipeline then pushed its own commit to <code>main</code> with the retrained model, including the portable file the app loads.
 The pipeline-trained model has the same XGBoost parameters as the notebook's and near-identical results: test ROC-AUC
 {sd['test ROC-AUC'][1]} vs {sd['test ROC-AUC'][0]}, recall {sd['test recall'][1]} vs {sd['test recall'][0]} and {sd['missed faults (FN)'][1]} vs
 {sd['missed faults (FN)'][0]} missed faults (notebook Table {n_s}). The small differences come from XGBoost running on a different operating
 system and Python patch version. A model that breaks the app cannot be committed, because <code>commit-model</code> waits for <code>test-app</code>.</p>
 {box("Business implications", ul([
-    "<b>Retraining needs no manual work.</b> When new data or a code change is pushed, the model is validated, retrained, tested and published in about 11 minutes, and the app picks it up.",
+    "<b>Retraining needs no manual work.</b> When new data or a code change is pushed, the model is validated, retrained, tested and published in 10 to 11 minutes, and the app picks it up.",
     "<b>Every deployed model is traceable</b> to a commit, a dataset fingerprint, a pipeline run and its MLflow records, which supports audits and rollbacks.",
     "<b>Failures stop early and cheaply.</b> Bad data stops at registration, about a minute in, before any training time is spent."]))}
 """
