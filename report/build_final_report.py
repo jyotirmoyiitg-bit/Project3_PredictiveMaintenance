@@ -530,7 +530,7 @@ def workflow() -> str:
 {t_jobs}
 {t_runs}
 {t_bot}
-<p><b>Observations.</b> The workflow has run {len(RUNS)} times on GitHub and every run succeeded. The latest run executed all {len(rows)} jobs on the
+<p><b>Observations.</b> The Actions history lists {len(RUNS)} runs of the workflow and every run succeeded. The latest run executed all {len(rows)} jobs on the
 final version of the repository in {_secs(LATEST['run_started_at'], LATEST['updated_at']) / 60:.1f} minutes, most of it
 training. The pipeline then pushed its own commit to <code>main</code> with the retrained model, including the portable file the app loads.
 The pipeline-trained model has the same XGBoost parameters as the notebook's and near-identical results: test ROC-AUC
